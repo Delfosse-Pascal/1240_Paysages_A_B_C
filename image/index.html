@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub — Paysages</title>
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css" onerror="this.remove()">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css" onerror="this.remove()">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer onerror="this.remove()"></script>
+<style>
+:root{--bg:#fff;--fg:#111;--accent:#c62828;--wasabi:#6B8E23;--black:#000;--red:#c00;--card:#fafafa;--border:#ddd;--muted:#888;}
+html[data-theme="dark"]{--bg:#111;--fg:#eee;--card:#222;--border:#444;--muted:#aaa;}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:'Special Elite',Georgia,serif;min-height:100%;}
+body{padding-bottom:40px;}
+body > nav.main-menu, body > nav.social-menu, body > header.toolbar{
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  width:100% !important;
+  margin:0 auto !important;
+  float:none !important;
+  text-align:center !important;
+  padding:8px 12px;
+  box-sizing:border-box;
+}
+nav.main-menu ul,nav.social-menu ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;list-style:none;margin:0;padding:0;}
+nav.main-menu a,nav.social-menu a{color:#fff;text-decoration:none;padding:4px 10px;border-radius:4px;font-size:14px;display:inline-block;}
+nav.main-menu a:hover,nav.social-menu a:hover{background:rgba(255,255,255,.18);}
+nav.main-menu a.active{background:var(--red);}
+nav.main-menu{background:linear-gradient(90deg,#000 0%,#c62828 50%,#000 100%);}
+nav.social-menu{background:var(--wasabi);}
+header.toolbar{gap:10px;background:#f5f5f5;border-top:2px solid var(--red);border-bottom:2px solid var(--red);flex-wrap:wrap;}
+html[data-theme="dark"] header.toolbar{background:#1a1a1a;}
+header.toolbar button,header.toolbar a.btn{padding:6px 14px;cursor:pointer;border:1px solid var(--red);background:var(--bg);color:var(--fg);border-radius:6px;text-decoration:none;font-family:inherit;font-size:14px;}
+header.toolbar button:hover,header.toolbar a.btn:hover{background:var(--red);color:#fff;}
+.btn-music{background:linear-gradient(90deg,#c00,#ff0,#0c0,#0cc,#00c,#c0c,#c00) !important;background-size:700% 100% !important;animation:musicGrad 8s linear infinite !important;color:#fff !important;border:none !important;font-weight:bold;}
+@keyframes musicGrad{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+main{padding:20px;max-width:1400px;margin:0 auto;}
+.hero{padding:32px 16px;text-align:center;color:#fff;border-radius:10px;margin-bottom:20px;text-shadow:0 1px 3px rgba(0,0,0,.5);}
+.hero h1{margin:0 0 10px;font-size:2em;}
+.hero p{margin:0;font-size:1.05em;opacity:.95;max-width:760px;margin-left:auto;margin-right:auto;}
+.breadcrumb{padding:10px 4px;font-size:14px;color:var(--muted);}
+.breadcrumb a{color:var(--accent);text-decoration:none;}
+.breadcrumb a:hover{text-decoration:underline;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;}
+.tile{background:var(--card);border:1px solid var(--border);padding:8px;transition:transform .25s ease,box-shadow .25s ease;opacity:0;animation:fadein .3s forwards;}
+.tile.delay-1{animation-delay:.04s;}.tile.delay-2{animation-delay:.08s;}.tile.delay-3{animation-delay:.12s;}
+@keyframes fadein{to{opacity:1;}}
+.tile:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.2);}
+.tile img{width:100%;height:160px;object-fit:cover;display:block;cursor:zoom-in;background:#000;}
+.tile-meta{font-size:12px;word-break:break-all;padding-top:6px;color:var(--fg);}
+.tile-meta .sz{color:var(--muted);font-size:11px;}
+.shape-rect .tile img{border-radius:6px;}
+.shape-round .tile img{border-radius:50%;height:170px;}
+.shape-hex .tile img{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);}
+.shape-diamond .tile img{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.shape-trapezoid .tile img{clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);}
+.pagination{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:24px 0;}
+.pagination a,.pagination span{padding:6px 12px;border:1px solid var(--red);border-radius:4px;text-decoration:none;color:var(--fg);background:var(--bg);font-size:14px;}
+.pagination a:hover{background:var(--red);color:#fff;}
+.pagination .current{background:var(--red);color:#fff;font-weight:bold;cursor:default;}
+.pagination .disabled{opacity:.4;cursor:default;}
+footer{text-align:center;padding:20px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);margin-top:20px;}
+footer a{color:var(--accent);text-decoration:none;}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:9999;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:92vw;max-height:88vh;}
+#lightbox .lb-close,#lightbox .lb-prev,#lightbox .lb-next{position:absolute;background:rgba(255,255,255,.1);border:1px solid #fff;color:#fff;font-size:22px;padding:6px 14px;cursor:pointer;user-select:none;font-family:inherit;}
+#lightbox .lb-close{top:14px;right:14px;}
+#lightbox .lb-prev{left:14px;top:50%;transform:translateY(-50%);}
+#lightbox .lb-next{right:14px;top:50%;transform:translateY(-50%);}
+.audio-list{list-style:none;padding:0;margin:0;}
+.audio-list li{margin-bottom:14px;padding:14px;background:var(--card);border-left:5px solid var(--red);border-radius:0 6px 6px 0;}
+.audio-list audio{width:100%;margin-top:8px;}
+.audio-name{font-weight:bold;}
+.cursor-list{list-style:none;padding:0;}
+.cursor-list li{padding:10px;border-bottom:1px solid var(--border);}
+body.motif-waves{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'><path d='M0 15 Q15 0 30 15 T60 15' fill='none' stroke='%236B8E23' stroke-width='1' opacity='.25'/></svg>");}
+body.motif-rice{background-image:radial-gradient(ellipse 6px 3px,rgba(198,40,40,.18) 50%,transparent 51%);background-size:18px 18px;}
+body.motif-fish{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'><path d='M5 25 Q20 8 35 25 Q20 42 5 25 Z' fill='%23c00' opacity='.10'/><circle cx='30' cy='22' r='1.5' fill='%23000' opacity='.3'/></svg>");}
+body.motif-seals{background-image:radial-gradient(circle at 50% 50%,rgba(198,40,40,.16) 9px,transparent 10px);background-size:90px 90px;}
+body.motif-chopsticks{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 30px);}
+html[data-theme="dark"] body.motif-rice,html[data-theme="dark"] body.motif-chopsticks{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 30px);}
+.collection-tile{display:block;text-decoration:none;color:inherit;border-radius:8px;overflow:hidden;}
+.collection-tile .ct-label{padding:10px 8px;background:var(--card);font-weight:bold;text-align:center;}
+@media (max-width:600px){.tile img{height:130px;} .hero h1{font-size:1.5em;}}
+.cursor-note{padding:12px;background:#fffbe6;border:1px solid #f0e0a0;border-radius:6px;margin-bottom:16px;color:#5a4a00;}
+html[data-theme="dark"] .cursor-note{background:#3a2a00;color:#ffe;border-color:#5a4a00;}
+</style>
+
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+</head>
+<body class="motif-waves">
+<nav class="main-menu" style="display:flex !important;justify-content:center !important;align-items:center !important;width:100% !important;margin:0 auto !important;float:none !important;text-align:center !important;"><ul>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html" class="active" target="_blank" rel="noopener">Accueil</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/proget/index.html" target="_blank" rel="noopener">Menu Rapide</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/sitealeatoire/index.html" target="_blank" rel="noopener">Aleatoire</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Les_Bannieres_De_Pascal/index.html" target="_blank" rel="noopener">Mes Bannieres</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Musique_Finale_Pascal/index.html" target="_blank" rel="noopener">Musique Pascal</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/menusociaux/index.html" target="_blank" rel="noopener">Menu Sociaux</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Mes-videos-Arts/index.html" target="_blank" rel="noopener">Mon Arts</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Video_En_Ligne/index.html" target="_blank" rel="noopener">Video en ligne</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/clipenligne/index.html" target="_blank" rel="noopener">Clips Video</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/HTML5Sticky/index.html" target="_blank" rel="noopener">Folie De Pascal</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Optical_Full_Life/index.htm" target="_blank" rel="noopener">Illution Optique</a></li>
+</ul></nav>
+<nav class="social-menu" style="display:flex !important;justify-content:center !important;align-items:center !important;width:100% !important;margin:0 auto !important;float:none !important;text-align:center !important;"><ul>
+<li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+<li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+<li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+<li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+<li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+</ul></nav>
+<header class="toolbar" style="display:flex !important;justify-content:center !important;align-items:center !important;width:100% !important;margin:0 auto !important;float:none !important;text-align:center !important;">
+<button type="button" class="btn-music" data-action="music" data-href="../musique/index.html">Musique</button>
+<button type="button" id="btn-font" data-action="font">Police: Calligraphique</button>
+<a class="btn" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html">Accueil</a>
+<button type="button" data-action="theme">Mode clair / sombre</button>
+</header>
+<main><nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html">Accueil</a> <span aria-hidden="true">›</span> <span>Paysages</span></nav><section class="hero" style="background:linear-gradient(135deg,#6B8E23 0%,#fff 100%);"><h1>Hub — Paysages</h1><p>Trois collections de 440+ paysages aériens. Choisir une série A, B ou C.</p></section><div class="grid shape-round"><a class="tile collection-tile" href="440_Paysages_A/index.html"><img loading="lazy" src="440_Paysages_A/Aerials0001_350.jpg" alt="Paysages — Série A"><div class="ct-label">Paysages — Série A (440)</div></a><a class="tile collection-tile" href="440_Paysages_B/index.html"><img loading="lazy" src="440_Paysages_B/LandscapeCity0050_1_350.jpg" alt="Paysages — Série B"><div class="ct-label">Paysages — Série B (440)</div></a><a class="tile collection-tile" href="440_Paysages_C/index.html"><img loading="lazy" src="440_Paysages_C/LandscapeTropical0001_1_350.jpg" alt="Paysages — Série C"><div class="ct-label">Paysages — Série C (454)</div></a></div></main>
+<footer><div>Autres collections : <a href="440_Paysages_A/index.html">Paysages — Série A</a> · <a href="440_Paysages_B/index.html">Paysages — Série B</a> · <a href="440_Paysages_C/index.html">Paysages — Série C</a> · <a href="../musique/index.html">Musique</a></div><div>Site statique hors-ligne — © Pascal Delfosse</div></footer>
+<script>(function(){
+function setStyle(el,styles){if(!el)return;for(var k in styles)el.style.setProperty(k,styles[k],'important');}
+function centerOne(sel){var el=document.querySelector(sel);if(!el)return;setStyle(el,{'display':'flex','justify-content':'center','align-items':'center','margin-left':'auto','margin-right':'auto','width':'100%','float':'none','text-align':'center'});}
+function centerAll(){centerOne('body > nav.main-menu');centerOne('body > nav.social-menu');centerOne('body > header.toolbar');}
+try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}
+var FONTS=["'Special Elite', Georgia, serif","'Courier New', Courier, monospace","Georgia, 'Times New Roman', serif","'Trebuchet MS', sans-serif","Verdana, Geneva, sans-serif"];
+var FONT_NAMES=['Calligraphique','Courier','Georgia','Trebuchet','Verdana'];
+function applyFont(){var idx=0;try{idx=parseInt(localStorage.getItem('font-idx')||'0',10)||0;}catch(e){}if(idx<0||idx>=FONTS.length)idx=0;document.body.style.fontFamily=FONTS[idx];var btn=document.getElementById('btn-font');if(btn)btn.textContent='Police: '+FONT_NAMES[idx];}
+function openMusic(u){window.open(u,'lecteurMusique','width=480,height=380,scrollbars=yes,resizable=yes');}
+var images=window.__lbImages||[];var curIdx=0;
+function showLb(i){if(!images.length)return;curIdx=(i+images.length)%images.length;var lb=document.getElementById('lightbox');if(!lb)return;var img=lb.querySelector('img');img.src=images[curIdx];lb.classList.add('open');}
+function closeLb(){var lb=document.getElementById('lightbox');if(lb)lb.classList.remove('open');}
+document.addEventListener('click',function(e){var t=e.target;if(!t)return;var btn=t.closest?t.closest('[data-action]'):null;if(btn){var act=btn.getAttribute('data-action');if(act==='music'){e.preventDefault();openMusic(btn.getAttribute('data-href'));return;}if(act==='font'){e.preventDefault();try{var i=parseInt(localStorage.getItem('font-idx')||'0',10)||0;i=(i+1)%FONTS.length;localStorage.setItem('font-idx',String(i));}catch(e){}applyFont();return;}if(act==='theme'){e.preventDefault();var cur=document.documentElement.getAttribute('data-theme')||'light';var nx=cur==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('theme',nx);}catch(e){}return;}}
+var trig=t.closest?t.closest('[data-lb]'):null;if(trig){e.preventDefault();var i=parseInt(trig.getAttribute('data-lb'),10);showLb(i);return;}
+if(t.classList){if(t.classList.contains('lb-close')){closeLb();return;}if(t.classList.contains('lb-prev')){showLb(curIdx-1);return;}if(t.classList.contains('lb-next')){showLb(curIdx+1);return;}if(t.id==='lightbox'){closeLb();return;}}});
+document.addEventListener('keydown',function(e){var lb=document.getElementById('lightbox');if(!lb||!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')showLb(curIdx-1);else if(e.key==='ArrowRight')showLb(curIdx+1);});
+function init(){centerAll();applyFont();}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+window.__openMusic=function(){openMusic('../musique/index.html');};
+})();</script>
+</body>
+</html>
